@@ -20,7 +20,7 @@ public class JwtTokenService
         var key = _configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key is not configured.");
         var issuer = _configuration["Jwt:Issuer"] ?? "PackmanOrderApi";
         var audience = _configuration["Jwt:Audience"] ?? "PackmanOrderFrontend";
-        var expiryMinutes = int.TryParse(_configuration["Jwt:ExpiryMinutes"], out var mins) ? mins : 480;
+        var expiryMinutes = int.TryParse(_configuration["Jwt:ExpiryMinutes"], out var mins) ? mins : 10;
 
         var claims = new List<Claim>
         {
